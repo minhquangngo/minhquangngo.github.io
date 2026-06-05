@@ -15,8 +15,10 @@
     --text-3: #87867f;
     --text-4: #b0aea5;
     --clay: #d97757;
+    --clay-soft: rgba(217, 119, 87, 0.08);
     --border: #e8e6dc;
     --border-2: #d1cfc5;
+    --done: #b0aea5;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,14 +39,8 @@
   }
 
   /* === ENSO === */
-  .enso {
-    margin-bottom: 40px;
-  }
-
-  .enso svg {
-    width: 48px;
-    height: 48px;
-  }
+  .enso { margin-bottom: 40px; }
+  .enso svg { width: 48px; height: 48px; }
 
   .enso-path {
     fill: none;
@@ -56,14 +52,10 @@
     animation: draw 2.5s cubic-bezier(.25,1,.5,1) 0.2s forwards;
   }
 
-  @keyframes draw {
-    to { stroke-dashoffset: 18; }
-  }
+  @keyframes draw { to { stroke-dashoffset: 18; } }
 
   /* === HEADER === */
-  .header {
-    margin-bottom: 48px;
-  }
+  .header { margin-bottom: 48px; }
 
   .header-kanji {
     font-family: 'Noto Serif JP', serif;
@@ -81,9 +73,7 @@
     line-height: 1.1;
   }
 
-  .header h1 span {
-    color: var(--clay);
-  }
+  .header h1 span { color: var(--clay); }
 
   /* === DATE BAR === */
   .date-bar {
@@ -93,7 +83,7 @@
     padding: 16px 0;
     border-top: 0.5px solid var(--border);
     border-bottom: 0.5px solid var(--border);
-    margin-bottom: 40px;
+    margin-bottom: 12px;
   }
 
   .date-day {
@@ -103,11 +93,7 @@
     line-height: 1;
   }
 
-  .date-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+  .date-info { display: flex; flex-direction: column; gap: 2px; }
 
   .date-month {
     font-size: 13px;
@@ -132,14 +118,22 @@
     text-align: right;
   }
 
+  /* === SUBTITLE === */
+  .subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-3);
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
   /* === TIMELINE === */
   .timeline {
     position: relative;
     padding-left: 20px;
   }
 
-  .timeline::before {
-    content: '';
+  .timeline-track {
     position: absolute;
     left: 0;
     top: 8px;
@@ -148,12 +142,74 @@
     background: var(--border);
   }
 
+  .timeline-progress {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 1px;
+    background: var(--clay);
+    transition: height 1s ease;
+    height: 0;
+  }
+
+  .now-indicator {
+    position: absolute;
+    left: -6px;
+    width: 13px;
+    height: 13px;
+    transition: top 1s ease;
+    top: 0;
+    z-index: 2;
+    opacity: 0;
+  }
+
+  .now-indicator.visible { opacity: 1; }
+
+  .now-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--clay);
+    box-shadow: 0 0 0 3px var(--clay-soft), 0 0 12px rgba(217, 119, 87, 0.2);
+    animation: nowPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes nowPulse {
+    0%, 100% { box-shadow: 0 0 0 3px var(--clay-soft), 0 0 12px rgba(217, 119, 87, 0.15); }
+    50% { box-shadow: 0 0 0 6px var(--clay-soft), 0 0 20px rgba(217, 119, 87, 0.25); }
+  }
+
+  .now-line {
+    position: absolute;
+    left: 13px;
+    top: 6px;
+    height: 0.5px;
+    width: 32px;
+    background: var(--clay);
+    opacity: 0.4;
+  }
+
+  .now-time-label {
+    position: absolute;
+    left: 50px;
+    top: 0;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--clay);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* === EVENTS === */
   .event {
     display: grid;
     grid-template-columns: 80px 1fr;
     gap: 24px;
     padding: 24px 0;
     position: relative;
+    transition: opacity 0.3s ease;
   }
 
   .event + .event {
@@ -170,12 +226,85 @@
     border-radius: 50%;
     background: var(--bg);
     border: 1px solid var(--border-2);
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    z-index: 1;
   }
 
   .event:hover::before {
     background: var(--clay);
     border-color: var(--clay);
+  }
+
+  /* Done state */
+  .event.done::before {
+    background: var(--done);
+    border-color: var(--done);
+  }
+
+  .event.done .event-title {
+    color: var(--text-4);
+  }
+
+  .event.done .event-time,
+  .event.done .event-detail,
+  .event.done .event-duration-text {
+    color: var(--border-2);
+  }
+
+  .event.done .event-duration-line {
+    background: var(--border);
+  }
+
+  .event-status {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .event.done .event-status {
+    opacity: 1;
+    color: var(--done);
+  }
+
+  .event.done .event-status::before {
+    content: 'Done';
+  }
+
+  /* Active state */
+  .event.active::before {
+    background: var(--clay);
+    border-color: var(--clay);
+    width: 9px;
+    height: 9px;
+    left: -24.5px;
+    top: 31px;
+  }
+
+  .event.active .event-title {
+    color: var(--clay);
+  }
+
+  .event.active .event-status {
+    opacity: 1;
+    color: var(--clay);
+  }
+
+  .event.active .event-status::before {
+    content: 'Now';
+  }
+
+  /* Next state */
+  .event.next .event-status {
+    opacity: 1;
+    color: var(--text-4);
+  }
+
+  .event.next .event-status::before {
+    content: attr(data-countdown);
   }
 
   .event-time {
@@ -200,11 +329,7 @@
     font-weight: 400;
     color: var(--text);
     line-height: 1.3;
-    transition: color 0.2s ease;
-  }
-
-  .event:hover .event-title {
-    color: var(--clay);
+    transition: color 0.3s ease;
   }
 
   .event-detail {
@@ -212,9 +337,22 @@
     font-weight: 300;
     color: var(--text-3);
     line-height: 1.5;
+    transition: color 0.3s ease;
+    text-decoration: none;
   }
 
-  /* === CONNECTOR LINES === */
+  a.event-detail {
+    text-decoration-line: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  a.event-detail:hover {
+    color: var(--clay);
+    text-decoration-color: var(--clay);
+  }
+
   .event-duration {
     display: flex;
     align-items: center;
@@ -226,6 +364,7 @@
     width: 24px;
     height: 0.5px;
     background: var(--border-2);
+    transition: background 0.3s ease;
   }
 
   .event-duration-text {
@@ -234,6 +373,7 @@
     color: var(--text-4);
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    transition: color 0.3s ease;
   }
 
   /* === SIDE TEXT === */
@@ -255,7 +395,6 @@
     .side-text { display: none; }
   }
 
-  /* === RESPONSIVE === */
   @media (max-width: 480px) {
     .event {
       grid-template-columns: 64px 1fr;
@@ -263,9 +402,7 @@
       padding: 20px 0;
     }
 
-    .date-bar {
-      flex-wrap: wrap;
-    }
+    .date-bar { flex-wrap: wrap; }
 
     .date-location {
       margin-left: 0;
@@ -273,6 +410,8 @@
       text-align: left;
       margin-top: 4px;
     }
+
+    .now-line, .now-time-label { display: none; }
   }
 </style>
 </head>
@@ -302,9 +441,18 @@
     <div class="date-location">Rotterdam &rarr; Amsterdam</div>
   </div>
 
-  <div class="timeline">
+  <div class="subtitle">Lịch trình sinh nhật của bé hôm nay bao gồm</div>
 
-    <div class="event">
+  <div class="timeline">
+    <div class="timeline-track"></div>
+    <div class="timeline-progress" id="progress"></div>
+    <div class="now-indicator" id="nowIndicator">
+      <div class="now-dot"></div>
+      <div class="now-line"></div>
+      <div class="now-time-label" id="nowLabel">Now</div>
+    </div>
+
+    <div class="event" data-start="10:30" data-end="12:30">
       <div class="event-time">10:30<br>12:30</div>
       <div class="event-content">
         <div class="event-title">Rotterdam to Amsterdam</div>
@@ -313,36 +461,129 @@
           <div class="event-duration-line"></div>
           <div class="event-duration-text">2 hrs</div>
         </div>
+        <div class="event-status"></div>
       </div>
     </div>
 
-    <div class="event">
+    <div class="event" data-start="13:00" data-end="16:30">
       <div class="event-time">13:00</div>
       <div class="event-content">
         <div class="event-title">Pantopia</div>
-        <div class="event-detail">Kerkstraat 163, Amsterdam</div>
+        <a class="event-detail" href="https://www.google.com/maps/search/Pantopia+Kerkstraat+163+Amsterdam" target="_blank">Kerkstraat 163, Amsterdam</a>
+        <div class="event-status"></div>
       </div>
     </div>
 
-    <div class="event">
+    <div class="event" data-start="17:00" data-end="18:30">
       <div class="event-time">17:00</div>
       <div class="event-content">
         <div class="event-title">Fabrique des Lumieres: Monet</div>
-        <div class="event-detail">Pazzanistraat 37, Amsterdam</div>
+        <a class="event-detail" href="https://www.google.com/maps/search/Fabrique+des+Lumieres+Pazzanistraat+37+Amsterdam" target="_blank">Pazzanistraat 37, Amsterdam</a>
+        <div class="event-status"></div>
       </div>
     </div>
 
-    <div class="event">
+    <div class="event" data-start="18:45" data-end="20:45">
       <div class="event-time">18:45</div>
       <div class="event-content">
         <div class="event-title">Juno</div>
-        <div class="event-detail">Frans Halsstraat 42, Amsterdam</div>
+        <a class="event-detail" href="https://www.google.com/maps/search/Juno+Frans+Halsstraat+42+Amsterdam" target="_blank">Frans Halsstraat 42, Amsterdam</a>
+        <div class="event-status"></div>
+      </div>
+    </div>
+
+    <div class="event" data-start="21:00" data-end="23:00">
+      <div class="event-time">21:00</div>
+      <div class="event-content">
+        <div class="event-title">Về thui</div>
+        <div class="event-status"></div>
       </div>
     </div>
 
   </div>
 
 </div>
+
+<script>
+function getAmsterdamTime() {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Amsterdam' }));
+}
+
+function timeToMinutes(str) {
+  const [h, m] = str.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function formatCountdown(mins) {
+  if (mins < 1) return 'Starting soon';
+  if (mins < 60) return 'In ' + Math.ceil(mins) + ' min';
+  const h = Math.floor(mins / 60);
+  const m = Math.ceil(mins % 60);
+  return m > 0 ? 'In ' + h + 'h ' + m + 'm' : 'In ' + h + 'h';
+}
+
+function update() {
+  const now = getAmsterdamTime();
+  const nowMins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+
+  const events = document.querySelectorAll('.event');
+  const timeline = document.querySelector('.timeline');
+  const progress = document.getElementById('progress');
+  const indicator = document.getElementById('nowIndicator');
+  const nowLabel = document.getElementById('nowLabel');
+
+  const timelineRect = timeline.getBoundingClientRect();
+  const firstEvent = events[0];
+  const lastEvent = events[events.length - 1];
+
+  const firstStart = timeToMinutes(firstEvent.dataset.start);
+  const lastEnd = timeToMinutes(lastEvent.dataset.end);
+
+  let foundNext = false;
+
+  events.forEach(el => {
+    const start = timeToMinutes(el.dataset.start);
+    const end = timeToMinutes(el.dataset.end);
+
+    el.classList.remove('done', 'active', 'next');
+    el.removeAttribute('data-countdown');
+
+    if (nowMins >= end) {
+      el.classList.add('done');
+    } else if (nowMins >= start && nowMins < end) {
+      el.classList.add('active');
+    } else if (!foundNext && nowMins < start) {
+      el.classList.add('next');
+      el.setAttribute('data-countdown', formatCountdown(start - nowMins));
+      foundNext = true;
+    }
+  });
+
+  const firstTop = firstEvent.offsetTop + 32;
+  const lastTop = lastEvent.offsetTop + 32;
+  const totalHeight = lastTop - firstTop;
+
+  if (nowMins < firstStart) {
+    progress.style.height = '0px';
+    indicator.classList.remove('visible');
+  } else if (nowMins >= lastEnd) {
+    progress.style.height = totalHeight + 'px';
+    indicator.classList.add('visible');
+    indicator.style.top = (lastTop - 6) + 'px';
+    nowLabel.textContent = 'All done';
+  } else {
+    const fraction = (nowMins - firstStart) / (lastEnd - firstStart);
+    const h = fraction * totalHeight;
+    progress.style.height = h + 'px';
+    indicator.classList.add('visible');
+    indicator.style.top = (firstTop + h - 6) + 'px';
+    nowLabel.textContent = 'Now';
+  }
+}
+
+update();
+setInterval(update, 1000);
+</script>
 
 </body>
 </html>
