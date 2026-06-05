@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday em iuu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&display=swap');
+
+  :root {
+    --bg: #faf9f5;
+    --bg-warm: #f5f4ed;
+    --text: #141413;
+    --text-2: #5e5d59;
+    --text-3: #87867f;
+    --text-4: #b0aea5;
+    --clay: #d97757;
+    --border: #e8e6dc;
+    --border-2: #d1cfc5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--clay); color: white; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vw, 96px) clamp(20px, 4vw, 48px);
+  }
+
+  /* === ENSO === */
+  .enso {
+    margin-bottom: 40px;
+  }
+
+  .enso svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .enso-path {
+    fill: none;
+    stroke: var(--border-2);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-dasharray: 230;
+    stroke-dashoffset: 230;
+    animation: draw 2.5s cubic-bezier(.25,1,.5,1) 0.2s forwards;
+  }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 18; }
+  }
+
+  /* === HEADER === */
+  .header {
+    margin-bottom: 48px;
+  }
+
+  .header-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-4);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .header h1 span {
+    color: var(--clay);
+  }
+
+  /* === DATE BAR === */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .date-day {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .date-month {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-2);
+    letter-spacing: 0.02em;
+  }
+
+  .date-label {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-4);
+    letter-spacing: 0.03em;
+  }
+
+  .date-location {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-3);
+    letter-spacing: 0.02em;
+    text-align: right;
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    position: relative;
+  }
+
+  .event + .event {
+    border-top: 0.5px solid var(--border);
+  }
+
+  .event::before {
+    content: '';
+    position: absolute;
+    left: -23.5px;
+    top: 32px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border-2);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .event:hover::before {
+    background: var(--clay);
+    border-color: var(--clay);
+  }
+
+  .event-time {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-4);
+    letter-spacing: 0.01em;
+    padding-top: 4px;
+    line-height: 1.4;
+  }
+
+  .event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .event-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+    transition: color 0.2s ease;
+  }
+
+  .event:hover .event-title {
+    color: var(--clay);
+  }
+
+  .event-detail {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  /* === CONNECTOR LINES === */
+  .event-duration {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .event-duration-line {
+    width: 24px;
+    height: 0.5px;
+    background: var(--border-2);
+  }
+
+  .event-duration-text {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-4);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* === SIDE TEXT === */
+  .side-text {
+    position: fixed;
+    right: clamp(12px, 2.5vw, 36px);
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    font-weight: 200;
+    color: var(--border);
+    letter-spacing: 10px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .side-text { display: none; }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 480px) {
+    .event {
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+    }
+
+    .date-bar {
+      flex-wrap: wrap;
+    }
+
+    .date-location {
+      margin-left: 0;
+      flex-basis: 100%;
+      text-align: left;
+      margin-top: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="side-text">アムステルダム</div>
+
+<div class="page">
+
+  <div class="enso">
+    <svg viewBox="0 0 80 80">
+      <circle class="enso-path" cx="40" cy="40" r="32" />
+    </svg>
+  </div>
+
+  <div class="header">
+    <div class="header-kanji">お誕生日おめでとう</div>
+    <h1>Happy birthday<br><span>em iuu</span></h1>
+  </div>
+
+  <div class="date-bar">
+    <div class="date-day">21</div>
+    <div class="date-info">
+      <div class="date-month">June 2025</div>
+      <div class="date-label">Saturday, all day</div>
+    </div>
+    <div class="date-location">Rotterdam &rarr; Amsterdam</div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-time">10:30<br>12:30</div>
+      <div class="event-content">
+        <div class="event-title">Rotterdam to Amsterdam</div>
+        <div class="event-detail">Minh sẽ dậy đượccccc</div>
+        <div class="event-duration">
+          <div class="event-duration-line"></div>
+          <div class="event-duration-text">2 hrs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-time">13:00</div>
+      <div class="event-content">
+        <div class="event-title">Pantopia</div>
+        <div class="event-detail">Kerkstraat 163, Amsterdam</div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-time">17:00</div>
+      <div class="event-content">
+        <div class="event-title">Fabrique des Lumieres: Monet</div>
+        <div class="event-detail">Pazzanistraat 37, Amsterdam</div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-time">18:45</div>
+      <div class="event-content">
+        <div class="event-title">Juno</div>
+        <div class="event-detail">Frans Halsstraat 42, Amsterdam</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
